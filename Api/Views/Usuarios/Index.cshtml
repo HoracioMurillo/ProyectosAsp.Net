@@ -1,0 +1,35 @@
+﻿@model IEnumerable<PortafolioNet.Models.Usuario>
+
+<h2>Gestión de Usuarios</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Nuevo Usuario
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Nombre</td>
+                <td>@u.Email</td>
+                <td>@u.Rol</td>
+                <td>@(u.Activo ? "Sí" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-warning btn-sm">
+                        Editar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

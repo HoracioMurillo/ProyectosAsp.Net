@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Contacto>
+
+<h2>Contactos</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Nuevo Contacto</a>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Nombre</td>
+                <td>@c.Telefono</td>
+                <td>@c.Email</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <button class="btn btn-danger btn-sm" onclick="confirmDelete(@c.Id, '@c.Nombre')">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, nombre) {
+            Swal.fire({
+                title: `¿Eliminar contacto ${nombre}?`,
+                text: 'Esta acción no se puede deshacer',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = `/Contactos/Delete/${id}`;
+                }
+            });
+        }
+    </script>
+}
